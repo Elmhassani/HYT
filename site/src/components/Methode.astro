@@ -1,0 +1,15 @@
+---
+import { textes, type Lang } from '../data/site';
+const { lang = 'fr' } = Astro.props as { lang?: Lang };
+const t = textes[lang].methode;
+---
+<section class="band meth" id="methode" aria-labelledby="t-methode">
+  <div class="wrap">
+    <div class="head"><p class="mono">{t.label}</p><h2 class="up" id="t-methode">{t.titre}.</h2></div>
+    <ol class="steps">
+      {t.items.map(([titre, texte], i) => (
+        <li class="step up"><b aria-hidden="true">0{i + 1}</b><h3>{titre}</h3><p>{texte}</p></li>
+      ))}
+    </ol>
+  </div>
+</section>

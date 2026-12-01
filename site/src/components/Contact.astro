@@ -1,0 +1,35 @@
+---
+import { site, textes, packs, wa, type Lang } from '../data/site';
+const { lang = 'fr' } = Astro.props as { lang?: Lang };
+const t = textes[lang].contact;
+---
+<section class="band" id="contact" aria-labelledby="t-contact">
+  <div class="wrap contact">
+    <div class="contact-intro">
+      <p class="mono muted">{t.label}</p>
+      <h2 id="t-contact">{t.titre}<span class="acc">{lang === 'fr' ? ' ?' : '?'}</span></h2>
+      <p class="lead">{t.lead}</p>
+      <ul class="direct mono">
+        <li><span class="muted">WHATSAPP</span><a href={wa()} target="_blank" rel="noopener">{site.whatsappAffiche}</a></li>
+        <li><span class="muted">INSTAGRAM</span><a href={site.instagramUrl} target="_blank" rel="noopener">{site.instagram}</a></li>
+        <li><span class="muted">{t.zones}</span><span>{site.zones}</span></li>
+      </ul>
+    </div>
+    <form id="form" novalidate data-whatsapp={site.whatsapp}>
+      <label for="f-nom"><span>{t.nom} <span aria-hidden="true">*</span></span><input id="f-nom" name="nom" type="text" autocomplete="name" placeholder={t.nomPh} required aria-describedby="e-nom" /></label>
+      <p class="err" id="e-nom" aria-live="polite"></p>
+      <label for="f-ets">{t.ets}<input id="f-ets" name="ets" type="text" autocomplete="organization" placeholder={t.etsPh} /></label>
+      <label for="f-type">{t.type}<select id="f-type" name="type">{t.types.map((x) => <option>{x}</option>)}</select></label>
+      <label for="f-pack">{t.pack}<select id="f-pack" name="pack">
+        <option value="">{t.packVide}</option>
+        {packs.map((p) => <option value={p.id}>{p.nom[lang]} · {p.prix} {p.unite[lang]}</option>)}
+        <option value="sur-mesure">{t.packSurMesure}</option>
+      </select></label>
+      <label for="f-msg"><span>{t.msg} <span aria-hidden="true">*</span></span><textarea id="f-msg" name="msg" rows="3" placeholder={t.msgPh} required aria-describedby="e-msg"></textarea></label>
+      <p class="err" id="e-msg" aria-live="polite"></p>
+      <button class="btn acc" type="submit">{t.envoyer}</button>
+      <p class="mono muted small">{t.info}</p>
+      <div id="ok" role="status"><span id="okTxt"></span> <a id="wa" href={wa()} target="_blank" rel="noopener">{t.ouvrir}</a></div>
+    </form>
+  </div>
+</section>

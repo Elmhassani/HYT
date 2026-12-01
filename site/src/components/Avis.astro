@@ -1,0 +1,22 @@
+---
+// Avis clients : n'affiche rien tant que `avis` est vide dans src/data/site.ts.
+// Uniquement de vrais avis, avec l'accord du client.
+import { textes, avis, type Lang } from '../data/site';
+const { lang = 'fr' } = Astro.props as { lang?: Lang };
+const t = textes[lang].avis;
+---
+{avis.length > 0 && (
+  <section class="band" id="avis" aria-labelledby="t-avis">
+    <div class="wrap">
+      <div class="head"><p class="mono muted">{t.label}</p><h2 class="up" id="t-avis">{t.titre}<span class="acc">.</span></h2></div>
+      <div class="avis">
+        {avis.map((a) => (
+          <figure class="up">
+            <blockquote>{lang === 'fr' ? `« ${a.texte.fr} »` : `“${a.texte.en}”`}</blockquote>
+            <figcaption class="mono"><span>{a.nom.toUpperCase()}</span><span class="muted">{a.etablissement.toUpperCase()}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

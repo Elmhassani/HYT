@@ -1,0 +1,21 @@
+---
+import Logo from './Logo.astro';
+import { textes, liens, type Lang } from '../data/site';
+interface Props { lang?: Lang; home?: boolean; alt?: string; }
+const { lang = 'fr', home = true, alt } = Astro.props;
+const t = textes[lang];
+const base = home ? '' : liens(lang).accueil;
+---
+<nav id="nav" aria-label={lang === 'fr' ? 'Menu principal' : 'Main menu'}>
+  <div class="wrap">
+    <a class="logo" href={home ? '#top' : liens(lang).accueil} aria-label={t.nav.accueil}><Logo /></a>
+    <div class="links mono" id="menu">
+      {t.menu.map(([id, label]) => <a href={`${base}#${id}`}>{label.toUpperCase()}</a>)}
+    </div>
+    <div class="nav-end">
+      {alt && <a class="lang mono" href={alt} hreflang={lang === 'fr' ? 'en' : 'fr'} lang={lang === 'fr' ? 'en' : 'fr'} aria-label={t.nav.autreLangueLabel}>{t.nav.autreLangue}</a>}
+      <a class="pill" href={`${base}#contact`}>{t.nav.reserver} <span class="dot" aria-hidden="true"></span></a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label={t.nav.ouvrir} data-open={t.nav.ouvrir} data-close={t.nav.fermer}><span></span><span></span></button>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,16 @@
+---
+import { textes, type Lang } from '../data/site';
+const { lang = 'fr' } = Astro.props as { lang?: Lang };
+const t = textes[lang].studio;
+---
+<section class="band light" id="studio" aria-labelledby="t-studio">
+  <div class="wrap">
+    <div class="head"><p class="mono muted">{t.label}</p><h2 class="up" id="t-studio">{t.titre}<span class="acc">.</span></h2></div>
+    <div class="studio">
+      <p class="studio-txt up">{t.texte}</p>
+      <dl class="facts up">
+        {t.faits.map(([k, v]) => <div><dt class="mono muted">{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+    </div>
+  </div>
+</section>

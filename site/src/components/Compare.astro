@@ -1,0 +1,15 @@
+---
+// Curseur avant / après : glisser (souris, doigt ou flèches du clavier) pour comparer.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { avant: ImageMetadata; apres: ImageMetadata; alt: string; labels: { avant: string; apres: string; comparer: string }; }
+const { avant, apres, alt, labels } = Astro.props;
+const opts = (src: ImageMetadata) => (src.format === 'svg' ? {} : { widths: [800, 1200, 1600, 2000], sizes: '(max-width: 1400px) 100vw, 1320px' });
+---
+<div class="cmp" style="--p:50%">
+  <Image class="cmp-img" src={apres} alt={`${alt} (${labels.apres.toLowerCase()})`} {...opts(apres)} loading="lazy" />
+  <div class="cmp-avant" aria-hidden="true"><Image class="cmp-img" src={avant} alt="" {...opts(avant)} loading="lazy" /></div>
+  <span class="cmp-bar" aria-hidden="true"><span></span></span>
+  <span class="cmp-l mono" aria-hidden="true">{labels.avant}</span><span class="cmp-r mono" aria-hidden="true">{labels.apres}</span>
+  <input type="range" min="0" max="100" value="50" aria-label={labels.comparer} />
+</div>

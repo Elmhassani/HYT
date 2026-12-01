@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, textes, wa } from '../data/site';
+const t = textes.fr.introuvable;
+const en = textes.en.introuvable;
+---
+<Base title={`Page introuvable — ${site.nom}`} camera={false} noindex>
+  <main id="contenu" class="lost">
+    <p class="mono muted">{t.label}</p>
+    <h1>{t.titre}<span class="acc">.</span></h1>
+    <p class="lead">{t.texte}</p>
+    <div class="ctas"><a class="btn acc" href="/">{t.retour}</a><a class="btn ghost" href={wa()}>{t.wa}</a></div>
+    <p class="mono muted" lang="en"><a href="/en/">{en.retour.toUpperCase()} (ENGLISH) →</a></p>
+  </main>
+</Base>

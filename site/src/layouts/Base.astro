@@ -1,0 +1,86 @@
+---
+import '@fontsource/space-grotesk/300.css';
+import '@fontsource/space-grotesk/400.css';
+import '@fontsource/space-grotesk/500.css';
+import '@fontsource/space-grotesk/700.css';
+import '@fontsource/space-mono/400.css';
+import '@fontsource/space-mono/700.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '../styles/global.css';
+import Analytics from '@vercel/analytics/astro';
+import CameraLayer from '../components/CameraLayer.astro';
+import { site, textes, type Lang } from '../data/site';
+
+interface Props {
+  lang?: Lang;
+  title?: string;
+  description?: string;
+  /** URL de la même page dans l'autre langue (hreflang). */
+  alt?: string;
+  camera?: boolean;
+  noindex?: boolean;
+}
+const { lang = 'fr', title, description, alt, camera = true, noindex = false } = Astro.props;
+const t = textes[lang];
+const titre = title ?? t.meta.titre;
+const desc = description ?? t.meta.description;
+const url = new URL(Astro.url.pathname, Astro.site);
+const og = new URL('/og.jpg', Astro.site);
+const altUrl = alt ? new URL(alt, Astro.site) : null;
+const frUrl = lang === 'fr' ? url : altUrl;
+const enUrl = lang === 'en' ? url : altUrl;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: site.nom,
+  slogan: site.slogan,
+  description: t.meta.description,
+  url: new URL(lang === 'fr' ? '/' : '/en/', Astro.site).href,
+  image: og.href,
+  logo: new URL('/brand/1.2studio-logo-fond-blanc.jpg', Astro.site).href,
+  areaServed: ['Tetouan', 'Martil', "M'diq", 'Cabo Negro'],
+  address: { '@type': 'PostalAddress', addressLocality: 'Tetouan', addressCountry: 'MA' },
+  sameAs: [site.instagramUrl],
+};
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <title>{titre}</title>
+    <meta name="description" content={desc} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url.href} />}
+    {!noindex && frUrl && enUrl && (
+      <>
+        <link rel="alternate" hreflang="fr" href={frUrl.href} />
+        <link rel="alternate" hreflang="en" href={enUrl.href} />
+        <link rel="alternate" hreflang="x-default" href={frUrl.href} />
+      </>
+    )}
+    <meta name="theme-color" content="#0D0D0D" />
+    <meta property="og:site_name" content={site.nom} />
+    <meta property="og:locale" content={t.meta.locale} />
+    <meta property="og:title" content={titre} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url.href} />
+    <meta property="og:image" content={og.href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={og.href} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip" href="#contenu">{t.skip}</a>
+    {camera && <CameraLayer />}
+    <slot />
+    <script>
+      import '../scripts/camera.js';
+    </script>
+    <Analytics />
+  </body>
+</html>

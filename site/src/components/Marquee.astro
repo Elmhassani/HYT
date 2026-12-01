@@ -1,0 +1,11 @@
+---
+// Les métiers qu'on sert, sur une ligne. Statique : plus de défilement.
+import { textes, type Lang } from '../data/site';
+const { lang = 'fr' } = Astro.props as { lang?: Lang };
+const clients = textes[lang].clients;
+---
+<div class="marq">
+  <ul class="wrap" aria-label={lang === 'fr' ? 'Nos clients' : 'Who we work with'}>
+    {clients.map((c) => <li>{c}</li>)}
+  </ul>
+</div>
