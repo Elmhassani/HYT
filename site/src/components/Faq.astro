@@ -1,0 +1,25 @@
+---
+import { textes, type Lang } from '../data/site';
+const { lang = 'fr' } = Astro.props as { lang?: Lang };
+const t = textes[lang].faq;
+// Données structurées FAQ pour Google
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: t.items.map(([q, r]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: r } })),
+};
+---
+<section class="band light" id="faq" aria-labelledby="t-faq">
+  <div class="wrap">
+    <div class="head"><p class="mono muted">{t.label}</p><h2 class="up" id="t-faq">{t.titre}<span class="acc">.</span></h2></div>
+    <div class="faq">
+      {t.items.map(([q, r], i) => (
+        <details class="qa up" open={i === 0}>
+          <summary><span class="mono muted">0{i + 1}</span><span class="q">{q}</span><span class="plus" aria-hidden="true"></span></summary>
+          <p>{r}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</section>

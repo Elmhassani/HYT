@@ -1,0 +1,32 @@
+---
+import Logo from './Logo.astro';
+import { site, textes, liens, type Lang } from '../data/site';
+interface Props { lang?: Lang; home?: boolean; }
+const { lang = 'fr', home = true } = Astro.props;
+const t = textes[lang];
+const base = home ? '' : liens(lang).accueil;
+---
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="mono muted">{t.footer.studio}</p>
+        <p class="foot-sig" lang="ary-Latn">{site.slogan}</p>
+        <p class="muted">{t.footer.desc}</p>
+      </div>
+      <div>
+        <p class="mono muted">{t.footer.page}</p>
+        <ul>{t.menu.map(([id, label]) => <li><a href={`${base}#${id}`}>{label}</a></li>)}<li><a href={`${base}#contact`}>Contact</a></li></ul>
+      </div>
+      <div>
+        <p class="mono muted">{t.footer.contact}</p>
+        <ul>
+          <li><a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">WhatsApp · {site.whatsappAffiche}</a></li>
+          <li><a href={site.instagramUrl} target="_blank" rel="noopener">Instagram · {site.instagram}</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mono muted foot-bar"><span>{site.zones}</span><a href={liens(lang).legal}>{t.footer.legal.toUpperCase()}</a><span>© {new Date().getFullYear()} {site.nom}</span></div>
+    <div class="big" aria-hidden="true"><Logo /></div>
+  </div>
+</footer>

@@ -1,0 +1,24 @@
+---
+import { textes, packs, type Lang } from '../data/site';
+const { lang = 'fr' } = Astro.props as { lang?: Lang };
+const t = textes[lang].packs;
+---
+<section class="band" id="packs" aria-labelledby="t-packs">
+  <div class="wrap">
+    <div class="head"><p class="mono muted">{t.label}</p><h2 class="up" id="t-packs">{t.titre}<span class="acc">.</span></h2></div>
+    <div class="packs">
+      {packs.map((p) => (
+        <article class={`pack ${p.vedette ? 'hi' : ''}`}>
+          <p class={`mono pack-label ${p.vedette ? '' : 'muted'}`}>
+            <span>{p.label}</span>
+            {p.vedette && <span class="badge">{t.badge}</span>}
+          </p>
+          <p class="price">{p.prix}<small>{p.unite[lang]}</small></p>
+          <ul>{p.items[lang].map((x) => <li>{x}</li>)}</ul>
+          <a class={`btn ${p.vedette ? 'dark' : 'ghost'}`} href="#contact" data-pack={p.label}>{t.choisir}</a>
+        </article>
+      ))}
+    </div>
+    <p class="note mono muted">{t.note}</p>
+  </div>
+</section>

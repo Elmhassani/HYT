@@ -1,0 +1,19 @@
+---
+import { textes, type Lang } from '../data/site';
+const { lang = 'fr' } = Astro.props as { lang?: Lang };
+const t = textes[lang].services;
+---
+<section class="band light" id="services" aria-labelledby="t-services">
+  <div class="wrap">
+    <div class="head"><p class="mono muted">{t.label}</p><h2 class="up" id="t-services">{t.titre}<span class="acc">.</span></h2></div>
+    <ol class="rows">
+      {t.items.map(([titre, texte], i) => (
+        <li class="row up">
+          <p class="mono muted">0{i + 1} / 0{t.items.length}</p>
+          <h3>{titre}</h3>
+          <p>{texte}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
