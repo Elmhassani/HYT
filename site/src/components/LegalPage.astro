@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from './Nav.astro';
+import Footer from './Footer.astro';
+import { site, wa, liens, type Lang } from '../data/site';
+const { lang } = Astro.props as { lang: Lang };
+const fr = lang === 'fr';
+const autre = liens(fr ? 'en' : 'fr').legal;
+---
+<Base lang={lang} title={`${fr ? 'Mentions légales' : 'Legal notice'} — ${site.nom}`} description={fr ? 'Mentions légales et données personnelles de 1.2studio.' : 'Legal notice and personal data for 1.2studio.'} alt={autre}>
+  <Nav lang={lang} home={false} alt={autre} />
+  <main id="contenu" tabindex="-1" class="band legal">
+    <div class="wrap">
+      <p class="mono muted">{fr ? 'INFORMATIONS' : 'INFORMATION'}</p>
+      <h1 class="proj-titre">{fr ? 'Mentions légales' : 'Legal notice'}<span class="acc">.</span></h1>
+      {fr ? (
+        <div class="prose">
+          <h2>Éditeur du site</h2>
+          <p>1.2studio, studio de création visuelle et marketing, Tetouan, Maroc.</p>
+          <p>Contact : <a href={wa()}>WhatsApp {site.whatsappAffiche}</a> · <a href={site.instagramUrl}>Instagram {site.instagram}</a></p>
+          <h2>Hébergement</h2>
+          <p>Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis · vercel.com</p>
+          <h2>Données personnelles</h2>
+          <p>Conformément à la loi marocaine n° 09-08 relative à la protection des personnes physiques à l'égard du traitement des données à caractère personnel :</p>
+          <ul>
+            <li>Le formulaire de contact n'envoie rien à nos serveurs et n'enregistre rien. Il prépare un message que vous envoyez vous-même depuis WhatsApp. Les échanges sur WhatsApp sont soumis aux conditions de WhatsApp (Meta).</li>
+            <li>Nous utilisons ces messages uniquement pour répondre à votre demande et établir un devis. Nous ne les revendons ni ne les partageons.</li>
+            <li>Vous pouvez demander à tout moment l'accès, la rectification ou la suppression de vos données en nous écrivant sur WhatsApp.</li>
+          </ul>
+          <h2>Mesure d'audience et cookies</h2>
+          <p>Le site utilise Vercel Web Analytics pour compter les visites de façon anonyme et agrégée, sans cookie et sans suivi d'un site à l'autre. Aucun cookie publicitaire n'est déposé.</p>
+          <h2>Propriété intellectuelle</h2>
+          <p>Les photos, vidéos, textes et le logo de ce site appartiennent à 1.2studio ou à ses clients. Toute reproduction sans accord écrit est interdite.</p>
+        </div>
+      ) : (
+        <div class="prose">
+          <h2>Publisher</h2>
+          <p>1.2studio, visual content and marketing studio, Tetouan, Morocco.</p>
+          <p>Contact: <a href={wa()}>WhatsApp {site.whatsappAffiche}</a> · <a href={site.instagramUrl}>Instagram {site.instagram}</a></p>
+          <h2>Hosting</h2>
+          <p>Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA · vercel.com</p>
+          <h2>Personal data</h2>
+          <p>In accordance with Moroccan law no. 09-08 on the protection of individuals with regard to the processing of personal data:</p>
+          <ul>
+            <li>The contact form sends nothing to our servers and stores nothing. It prepares a message that you send yourself from WhatsApp. Conversations on WhatsApp are subject to WhatsApp's (Meta) terms.</li>
+            <li>We only use these messages to answer your request and prepare a quote. We never sell or share them.</li>
+            <li>You can ask at any time to access, correct or delete your data by messaging us on WhatsApp.</li>
+          </ul>
+          <h2>Analytics and cookies</h2>
+          <p>This website uses Vercel Web Analytics to count visits anonymously and in aggregate, without cookies and without cross-site tracking. No advertising cookies are set.</p>
+          <h2>Intellectual property</h2>
+          <p>The photos, videos, texts and logo on this website belong to 1.2studio or its clients. Any reproduction without written permission is prohibited.</p>
+        </div>
+      )}
+    </div>
+  </main>
+  <Footer lang={lang} home={false} />
+</Base>

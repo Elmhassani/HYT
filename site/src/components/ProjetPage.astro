@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from './Nav.astro';
+import Footer from './Footer.astro';
+import WhatsApp from './WhatsApp.astro';
+import Frame from './Frame.astro';
+import Compare from './Compare.astro';
+import { Image } from 'astro:assets';
+import { getProjets, champ, code, type Projet } from '../data/projets';
+import { site, textes, liens, type Lang } from '../data/site';
+interface Props { lang: Lang; projet: Projet; }
+const { lang, projet } = Astro.props;
+const t = textes[lang].projet;
+const autreLang: Lang = lang === 'fr' ? 'en' : 'fr';
+const tous = await getProjets();
+const index = tous.findIndex((p) => p.id === projet.id);
+const c = champ(projet, lang);
+const d = projet.data;
+const autres = tous.filter((p) => p.id !== projet.id);
+---
+<Base lang={lang} title={`${c.titre} · ${c.categorie}, ${d.ville} — ${site.nom}`} description={c.description} alt={`${liens(autreLang).travaux}${projet.id}/`}>
+  <Nav lang={lang} home={false} alt={`${liens(autreLang).travaux}${projet.id}/`} />
+  <main id="contenu" tabindex="-1">
+    <section class="band projet">
+      <div class="wrap">
+        <a class="mono muted back" href={`${liens(lang).accueil}#travaux`}>{t.retour}</a>
+        <p class="mono muted proj-code">{code(index)} · {c.categorie.toUpperCase()} · {d.ville.toUpperCase()}</p>
+        <h1 class="proj-titre">{c.titre}<span class="acc">.</span></h1>
+        <p class="lead proj-desc">{c.description}</p>
+        <Frame src={d.image} alt={c.alt} eager class="proj-main" />
+        {d.illustration && <p class="note mono muted">{t.note}</p>}
+        {d.avant && d.apres && (
+          <div class="proj-bloc">
+            <p class="mono muted">{t.avantApres}</p>
+            <Compare avant={d.avant} apres={d.apres} alt={c.alt} labels={{ avant: t.avant, apres: t.apres, comparer: t.comparer }} />
+          </div>
+        )}
+        <div class="proj-cta">
+          <h2>{t.similaire}<span class="acc">{lang === 'fr' ? ' ?' : '?'}</span></h2>
+          <a class="btn acc" href={`${liens(lang).accueil}#contact`}>{t.cta}</a>
+        </div>
+      </div>
+    </section>
+    {autres.length > 0 && (
+      <section class="band light">
+        <div class="wrap">
+          <h2 class="mono muted more-titre">{t.autres}</h2>
+          <div class="more">
+            {autres.map((p) => {
+              const x = champ(p, lang);
+              return (
+                <a class="proj-card" href={`${liens(lang).travaux}${p.id}/`}>
+                  <figure>
+                    <div class="vf thumb"><Image class="scene" src={p.data.image} alt={x.alt} loading="lazy" {...(p.data.image.format === 'svg' ? {} : { widths: [480, 800], sizes: '(max-width: 700px) 100vw, 420px' })} /></div>
+                    <figcaption class="mono"><span>{x.titre.toUpperCase()}</span><span class="muted">{x.categorie.toUpperCase()} · {p.data.ville.toUpperCase()}</span></figcaption>
+                  </figure>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    )}
+  </main>
+  <Footer lang={lang} home={false} />
+  <WhatsApp lang={lang} />
+</Base>

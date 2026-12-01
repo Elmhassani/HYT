@@ -1,0 +1,46 @@
+---
+// Planche contact : chaque image mène à sa page projet.
+import Frame from './Frame.astro';
+import { getProjets, champ, code } from '../data/projets';
+import { textes, liens, type Lang } from '../data/site';
+const { lang = 'fr' } = Astro.props as { lang?: Lang };
+const t = textes[lang].travaux;
+const projets = await getProjets();
+const illustrations = projets.some((p) => p.data.illustration);
+const carte = (p: (typeof projets)[number], i: number) => ({ ...champ(p, lang), href: `${liens(lang).travaux}${p.id}/`, code: code(i), ville: p.data.ville, image: p.data.image });
+const [premier, ...autres] = projets.map(carte);
+---
+<section class="band" id="travaux" aria-labelledby="t-travaux">
+  <div class="wrap">
+    <div class="head"><p class="mono muted">{t.label}</p><h2 class="up" id="t-travaux">{t.titre}<span class="acc">.</span></h2></div>
+    <div class="sheet">
+      {premier && (
+        <a class="shot f1" href={premier.href} data-shot>
+          <figure>
+            <Frame src={premier.image} alt={premier.alt} sizes="(max-width: 900px) 100vw, 60vw" />
+            <figcaption class="mono">
+              <span>{premier.code} · {premier.titre.toUpperCase()}</span>
+              <span class="muted">{premier.categorie.toUpperCase()} · {premier.ville.toUpperCase()}</span>
+              <span class="see" aria-hidden="true">{t.voir} →</span>
+            </figcaption>
+          </figure>
+        </a>
+      )}
+      <div class="fcol">
+        {autres.map((p) => (
+          <a class="shot" href={p.href} data-shot>
+            <figure>
+              <Frame src={p.image} alt={p.alt} sizes="(max-width: 900px) 100vw, 40vw" />
+              <figcaption class="mono">
+                <span>{p.code} · {p.titre.toUpperCase()}</span>
+                <span class="muted">{p.categorie.toUpperCase()} · {p.ville.toUpperCase()}</span>
+                <span class="see" aria-hidden="true">{t.voir} →</span>
+              </figcaption>
+            </figure>
+          </a>
+        ))}
+      </div>
+    </div>
+    {illustrations && <p class="note mono muted">{t.note}</p>}
+  </div>
+</section>

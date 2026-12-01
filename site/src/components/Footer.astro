@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { site, textes, liens, type Lang } from '../data/site';
+import { site, textes, liens, wa, type Lang } from '../data/site';
 interface Props { lang?: Lang; home?: boolean; }
 const { lang = 'fr', home = true } = Astro.props;
 const t = textes[lang];
@@ -21,7 +21,7 @@ const base = home ? '' : liens(lang).accueil;
       <div>
         <p class="mono muted">{t.footer.contact}</p>
         <ul>
-          <li><a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">WhatsApp · {site.whatsappAffiche}</a></li>
+          <li><a href={wa()} target="_blank" rel="noopener">WhatsApp · {site.whatsappAffiche}</a></li>
           <li><a href={site.instagramUrl} target="_blank" rel="noopener">Instagram · {site.instagram}</a></li>
         </ul>
       </div>

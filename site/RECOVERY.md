@@ -1,18 +1,9 @@
-# Source recovery (incomplete)
+# Source recovery
 
-These files were downloaded from the last working Vercel CLI deployment
-(dpl_Fny9CEh4obfUtbbnYE9sBXTe8BEC); every file was checked against its SHA-1.
+The site was first deployed from a local folder with the Vercel CLI, and its source was never committed.
+On 2026-12-01 the source was rebuilt in this folder:
 
-Still missing, because the Vercel tool cuts off files larger than ~3 KB.
-Copy them from the original project folder on your computer:
+- 38 files downloaded byte-exact from the last working deployment (`dpl_Fny9CEh4obfUtbbnYE9sBXTe8BEC`) and checked against its hashes.
+- The rest (`site.ts`, `global.css`, `camera.js`, `Base.astro`, `Hero.astro`, `Travaux.astro`, `Contact.astro`, `Frame.astro`, `Studio.astro`, `ProjetPage.astro`, `LegalPage.astro`, `content.config.ts`) were rewritten from the live site's compiled HTML/CSS/JS. They are not byte-identical to the originals.
 
-- CLAUDE.md, README.md, package-lock.json
-- src/assets/hero.svg
-- src/components/{Contact,Frame,Hero,LegalPage,ProjetPage,Studio,Travaux}.astro
-- src/content.config.ts
-- src/data/site.ts
-- src/layouts/Base.astro
-- src/scripts/camera.js
-- src/styles/global.css
-
-Until those are in place this folder will not build.
+If the original local folder still exists, compare it before overwriting anything here.

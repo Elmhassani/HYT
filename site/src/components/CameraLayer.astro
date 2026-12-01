@@ -1,15 +1,5 @@
 ---
-import Logo from './Logo.astro';
-import { textes, type Lang } from '../data/site';
-const { lang = 'fr' } = Astro.props as { lang?: Lang };
-const son = lang === 'fr' ? 'SON' : 'SOUND';
+// Le témoin d'ouverture (ƒ/…) suit le défilement. Fixé en bas à gauche sur grand écran,
+// caché sur mobile pour ne pas recouvrir le contenu.
 ---
-<svg id="iris" aria-hidden="true"><g id="irisG"></g></svg>
-<div id="flash" aria-hidden="true"></div>
-<div id="loader" aria-hidden="true"><span class="logo"><Logo /></span></div>
-<div class="grain" aria-hidden="true"></div>
-<div class="ring" id="ring" aria-hidden="true"></div><div class="pt" id="pt" aria-hidden="true"></div>
-<div id="hud" class="mono">
-  <span aria-hidden="true"><span id="fs">ƒ/1.2</span><span class="x"> · 1/250 · ISO 100</span> · <span id="fr">FR 001</span></span>
-  <button id="snd" type="button" aria-pressed="false" aria-label={textes[lang].son} data-label={son}>{son} ○</button>
-</div>
+<div id="hud" class="mono" aria-hidden="true"><span id="fs">ƒ/1.2</span><span class="x"> · 1/250 · ISO 100</span></div>

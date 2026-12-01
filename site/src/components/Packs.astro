@@ -1,22 +1,36 @@
 ---
-import { textes, packs, type Lang } from '../data/site';
+// Formules : les projets ponctuels d'un côté, l'abonnement mensuel de l'autre,
+// pour qu'on ne compare jamais un prix « une fois » à un prix « par mois ».
+import { textes, packs, type Lang, type Pack } from '../data/site';
 const { lang = 'fr' } = Astro.props as { lang?: Lang };
 const t = textes[lang].packs;
+const groupes: [string, Pack[]][] = [
+  [t.ponctuel, packs.filter((p) => p.type === 'ponctuel')],
+  [t.mensuel, packs.filter((p) => p.type === 'mensuel')],
+];
 ---
 <section class="band" id="packs" aria-labelledby="t-packs">
   <div class="wrap">
     <div class="head"><p class="mono muted">{t.label}</p><h2 class="up" id="t-packs">{t.titre}<span class="acc">.</span></h2></div>
     <div class="packs">
-      {packs.map((p) => (
-        <article class={`pack ${p.vedette ? 'hi' : ''}`}>
-          <p class={`mono pack-label ${p.vedette ? '' : 'muted'}`}>
-            <span>{p.label}</span>
-            {p.vedette && <span class="badge">{t.badge}</span>}
-          </p>
-          <p class="price">{p.prix}<small>{p.unite[lang]}</small></p>
-          <ul>{p.items[lang].map((x) => <li>{x}</li>)}</ul>
-          <a class={`btn ${p.vedette ? 'dark' : 'ghost'}`} href="#contact" data-pack={p.label}>{t.choisir}</a>
-        </article>
+      {groupes.map(([titre, liste]) => (
+        <div class={`pack-group ${liste[0]?.type}`}>
+          <h3 class="mono muted pack-type">{titre}</h3>
+          <div class="pack-list">
+            {liste.map((p) => (
+              <article class={`pack ${p.vedette ? 'hi' : ''}`} aria-labelledby={`pk-${p.id}`}>
+                <div class="pack-top">
+                  <h4 class="pack-nom" id={`pk-${p.id}`}>{p.nom[lang]}</h4>
+                  {p.vedette && <span class="badge mono">{t.badge}</span>}
+                </div>
+                <p class="pack-pour">{p.pour[lang]}</p>
+                <p class="price">{p.prix}<small>{p.unite[lang]}</small></p>
+                <ul>{p.items[lang].map((x) => <li>{x}</li>)}</ul>
+                <a class={`btn ${p.vedette ? 'dark' : 'ghost'}`} href="#contact" data-pack={p.id}>{t.choisir}<span class="sr"> : {p.nom[lang]}</span></a>
+              </article>
+            ))}
+          </div>
+        </div>
       ))}
     </div>
     <p class="note mono muted">{t.note}</p>
