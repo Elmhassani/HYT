@@ -24,7 +24,7 @@ const autres = tous.filter((p) => p.id !== projet.id);
     <section class="band projet">
       <div class="wrap">
         <a class="mono muted back" href={`${liens(lang).accueil}#travaux`}>{t.retour}</a>
-        <p class="mono muted proj-code">{code(index)} · {c.categorie.toUpperCase()} · {d.ville.toUpperCase()}</p>
+        <p class="mono muted proj-code">{c.categorie.toUpperCase()} · {d.ville.toUpperCase()}</p>
         <h1 class="proj-titre">{c.titre}<span class="acc">.</span></h1>
         <p class="lead proj-desc">{c.description}</p>
         <Frame src={d.image} alt={c.alt} eager class="proj-main" />

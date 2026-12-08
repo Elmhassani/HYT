@@ -11,7 +11,7 @@ const groupes: [string, Pack[]][] = [
 ---
 <section class="band" id="packs" aria-labelledby="t-packs">
   <div class="wrap">
-    <div class="head"><p class="mono muted">{t.label}</p><h2 class="up" id="t-packs">{t.titre}<span class="acc">.</span></h2></div>
+    <div class="head"><h2 class="up" id="t-packs">{t.titre}<span class="acc">.</span></h2></div>
     <div class="packs">
       {groupes.map(([titre, liste]) => (
         <div class={`pack-group ${liste[0]?.type}`}>

@@ -10,7 +10,7 @@ const initiales = (nom: string) => nom.split(/\s+/).map((x) => x[0]).join('').sl
 ---
 <section class="band light" id="studio" aria-labelledby="t-studio">
   <div class="wrap">
-    <div class="head"><p class="mono muted">{t.label}</p><h2 class="up" id="t-studio">{t.titre}<span class="acc">.</span></h2></div>
+    <div class="head"><h2 class="up" id="t-studio">{t.titre}<span class="acc">.</span></h2></div>
     <div class="studio">
       <p class="studio-txt up">{t.texte}</p>
       <dl class="facts up">
@@ -30,7 +30,7 @@ const initiales = (nom: string) => nom.split(/\s+/).map((x) => x[0]).join('').sl
             ) : (
               <div class="portrait monogram" aria-hidden="true"><span>{initiales(m.data.nom)}</span></div>
             )}
-            <p class="mono muted member-code">FR 0{i + 1}P · {(lang === 'en' && m.data.role_en ? m.data.role_en : m.data.role).toUpperCase()}</p>
+            <p class="mono muted member-code">{(lang === 'en' && m.data.role_en ? m.data.role_en : m.data.role).toUpperCase()}</p>
             <h3 class="member-nom">{m.data.nom}</h3>
             <div class="member-bio">{lang === 'en' && m.data.bio_en ? <p>{m.data.bio_en}</p> : <m.Bio />}</div>
           </li>

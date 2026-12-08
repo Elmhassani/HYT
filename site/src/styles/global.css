@@ -1763,3 +1763,93 @@ textarea:focus-visible {
   display: inline-block;
   margin: 8px 0 0 16px;
 }
+
+/* =========================================================
+   Sobriété (2026-12) : site plus calme et plus professionnel.
+   Orange réservé au point du logo et au bouton principal.
+   Plus de témoins « appareil photo » : pas d'objectif, pas de ƒ/,
+   pas de codes FR 01A, pas de coins de viseur.
+   ========================================================= */
+.hero {
+  padding-top: clamp(56px, 8vw, 112px);
+}
+h1 {
+  margin: 0;
+  max-width: 16ch;
+  font: 700 clamp(2.75rem, 6.2vw, 5.75rem) / 1.02 var(--g);
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.hero-row {
+  margin-top: 40px;
+}
+.head {
+  margin-bottom: 48px;
+}
+h2 {
+  font-size: clamp(2.25rem, 4.6vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.contact h2 {
+  font-size: clamp(2.75rem, 6vw, 5rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+h1 .acc,
+h2 .acc,
+.svc-h1 .acc,
+.proj-titre .acc {
+  color: inherit;
+}
+.manif .o {
+  color: var(--paper);
+}
+.marq li + li:before,
+.marq li:before {
+  background: var(--edge);
+}
+.vf .c,
+.vf .af,
+.hero-vf .fl {
+  display: none;
+}
+
+/* Méthode : bande sombre au lieu du grand aplat orange */
+.meth {
+  background: var(--ink);
+  color: var(--paper);
+  border-top: 1px solid var(--line);
+}
+.step {
+  border-top: 1px solid var(--line);
+}
+.step b {
+  font-size: 48px;
+  color: var(--edge);
+  -webkit-text-stroke: 0;
+}
+.step:last-child b {
+  color: var(--edge);
+}
+.step p {
+  color: var(--soft);
+}
+.meth .mono {
+  color: var(--mute);
+}
+:is(h1, h2, .svc-h1, .proj-titre) .acc {
+  color: inherit !important;
+}
+.manif p.big {
+  max-width: 30ch;
+}
+.pill {
+  white-space: nowrap;
+}
+@media (max-width: 420px) {
+  .pill {
+    padding: 0 14px;
+    letter-spacing: 0.02em;
+  }
+}

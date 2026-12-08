@@ -119,10 +119,10 @@ export const textes = {
       ['faq', 'FAQ'],
     ] as [string, string][],
     hero: {
-      sr: '1.2studio, studio photo et marketing à Tetouan : ',
+      titre: 'Studio de création visuelle et digitale à Tétouan',
       hud: ['ISO 100', '1/250 S', 'ƒ/1.2', '50 MM', '35°34′N 5°22′O · TETOUAN'],
-      texte: "Photo, film, sites web et réseaux sociaux pour l'hôtellerie, la restauration et l'immobilier du nord du Maroc.",
-      cta: 'Réserver un shooting',
+      texte: "Photo, vidéo, sites web et réseaux sociaux pour le tourisme, l'immobilier et toutes les entreprises du Nord qui veulent mieux se montrer.",
+      cta: 'Demander un devis gratuit',
       voir: 'Voir les travaux',
       alt: 'Coucher de soleil sur la côte de Cabo Negro',
       tag: 'FR 001 · CABO NEGRO · LUMIÈRE DU SOIR',
@@ -132,11 +132,11 @@ export const textes = {
       parts: [
         'On ne vend pas des photos. On vend ',
         'des réservations',
-        ', des visites et des tables pleines. Shooting, montage, design et mise en ligne : ',
+        ', des visites et des clients en plus. Photo, vidéo, design et mise en ligne : ',
         'une seule équipe, un seul regard.',
       ],
     },
-    clients: ['Hôtels', 'Restaurants', 'Beach clubs', 'Résidences', 'Promoteurs', 'Cafés'],
+    clients: ['Hôtels', 'Restaurants', 'Immobilier', 'Commerces', 'Cliniques', 'Marques'],
     services: {
       label: '(01) SERVICES',
       titre: 'Tout en interne',
@@ -171,7 +171,7 @@ export const textes = {
       faits: [
         ['BASE', 'Tetouan, nord du Maroc'],
         ['MÉTIERS', 'Photo · film · web · social'],
-        ['CLIENTS', 'Tourisme et immobilier'],
+        ['CLIENTS', 'Tourisme, immobilier et entreprises locales'],
         ['CONTACT', 'Direct, sur WhatsApp'],
       ] as [string, string][],
     },
@@ -274,10 +274,10 @@ export const textes = {
       ['faq', 'FAQ'],
     ] as [string, string][],
     hero: {
-      sr: '1.2studio, photo and marketing studio in Tetouan: ',
+      titre: 'Visual and digital studio in Tetouan, Morocco',
       hud: ['ISO 100', '1/250 S', 'ƒ/1.2', '50 MM', '35°34′N 5°22′W · TETOUAN'],
-      texte: 'Photo, film, websites and social media for hotels, restaurants and real estate in northern Morocco.',
-      cta: 'Book a shoot',
+      texte: 'Photo, video, websites and social media for tourism, real estate and every business in northern Morocco that wants to look its best.',
+      cta: 'Get a free quote',
       voir: 'See our work',
       alt: 'Sunset over the Cabo Negro coastline',
       tag: 'FR 001 · CABO NEGRO · EVENING LIGHT',
@@ -287,11 +287,11 @@ export const textes = {
       parts: [
         "We don't sell photos. We sell ",
         'bookings',
-        ', viewings and full tables. Shooting, editing, design and publishing: ',
+        ', viewings and new customers. Photo, video, design and publishing: ',
         'one team, one eye.',
       ],
     },
-    clients: ['Hotels', 'Restaurants', 'Beach clubs', 'Residences', 'Developers', 'Cafés'],
+    clients: ['Hotels', 'Restaurants', 'Real estate', 'Shops', 'Clinics', 'Brands'],
     services: {
       label: '(01) SERVICES',
       titre: 'All in-house',
@@ -326,7 +326,7 @@ export const textes = {
       faits: [
         ['BASE', 'Tetouan, northern Morocco'],
         ['CRAFT', 'Photo · film · web · social'],
-        ['CLIENTS', 'Tourism and real estate'],
+        ['CLIENTS', 'Tourism, real estate and local businesses'],
         ['CONTACT', 'Direct, on WhatsApp'],
       ] as [string, string][],
     },

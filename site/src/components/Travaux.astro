@@ -12,14 +12,14 @@ const [premier, ...autres] = projets.map(carte);
 ---
 <section class="band" id="travaux" aria-labelledby="t-travaux">
   <div class="wrap">
-    <div class="head"><p class="mono muted">{t.label}</p><h2 class="up" id="t-travaux">{t.titre}<span class="acc">.</span></h2></div>
+    <div class="head"><h2 class="up" id="t-travaux">{t.titre}<span class="acc">.</span></h2></div>
     <div class="sheet">
       {premier && (
         <a class="shot f1" href={premier.href} data-shot>
           <figure>
             <Frame src={premier.image} alt={premier.alt} sizes="(max-width: 900px) 100vw, 60vw" />
             <figcaption class="mono">
-              <span>{premier.code} · {premier.titre.toUpperCase()}</span>
+              <span>{premier.titre.toUpperCase()}</span>
               <span class="muted">{premier.categorie.toUpperCase()} · {premier.ville.toUpperCase()}</span>
               <span class="see" aria-hidden="true">{t.voir} →</span>
             </figcaption>
@@ -32,7 +32,7 @@ const [premier, ...autres] = projets.map(carte);
             <figure>
               <Frame src={p.image} alt={p.alt} sizes="(max-width: 900px) 100vw, 40vw" />
               <figcaption class="mono">
-                <span>{p.code} · {p.titre.toUpperCase()}</span>
+                <span>{p.titre.toUpperCase()}</span>
                 <span class="muted">{p.categorie.toUpperCase()} · {p.ville.toUpperCase()}</span>
                 <span class="see" aria-hidden="true">{t.voir} →</span>
               </figcaption>

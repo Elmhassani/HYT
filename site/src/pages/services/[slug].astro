@@ -54,7 +54,7 @@ const devis = (extra = '') => `/?service=${s.slug}${extra}#contact`;
             <h2 class="svc-h2">{pack.nom.fr} · {pack.prix} {pack.unite.fr}</h2>
             <p class="pack-tip-items">{pack.items.fr.join(' · ')}</p>
           </div>
-          <a class="btn dark" href={devis(`&pack=${pack.id}`)}>Choisir ce pack</a>
+          <a class="btn ghost" href={devis(`&pack=${pack.id}`)}>Choisir ce pack</a>
         </div>
       </section>
     )}

@@ -4,15 +4,13 @@ Design language of 12studio.vercel.app. Tokens live in `src/styles/global.css` (
 
 ## 1. Overview and mood
 
-A camera in a web page. The site borrows from a 50mm ƒ/1.2 lens and its viewfinder: dark body, a single hot orange like a focus point, mono readouts like EXIF data, big tight grotesk headlines. Confident, local (Tetouan, Martil, M'diq, Cabo Negro), sales-minded: "On vend des réservations".
+Dark, calm and professional (direction chosen 2026-12-08). The site sells a creative studio in Tetouan: tourism and real estate first, open to every local business. Photos and clear copy carry the page; the interface stays quiet.
 
-The camera metaphor is limited to **three effects**. Do not add more:
-
-1. **Viewfinder** (`.vf`): corner brackets + autofocus ring over every image; the image is revealed with an iris clip-path when it enters the viewport.
-2. **Flash** (`.vf .fl`): a 0.5s white blink when you click a project, and once when the hero image appears.
-3. **Lens** (`.lens`): the hero lens whose diaphragm closes as you scroll; the `ƒ/` readout (desktop only) follows it.
-
-Removed on purpose (2026-12): loader, full-screen iris, grain, custom cursor, bokeh, light leak, animated gradient, scrolling marquee, shutter sound, click ripple. Don't bring them back.
+- **Orange** (`--acc`) only for the logo dot and the primary button. Headings end with a plain full stop, never an orange one.
+- **No camera props** on the page: no lens, no ƒ/ readout, no frame codes (FR 01A), no viewfinder corners, no section labels such as "(01) SERVICES". The logo keeps the ƒ/1.2 idea; that is enough.
+- **Motion**: images and text fade in once (`.rv`, `.up`); a short flash when a project card is clicked. Nothing else moves.
+- Headline: "Studio de création visuelle et digitale à Tétouan" (EN: "Visual and digital studio in Tetouan, Morocco"). The Darija slogan *Tswira li katbi3* lives in the footer.
+- The calm layer is the last block of `src/styles/global.css` ("Sobriété"); read it before changing the look.
 
 ## 2. Colour
 
