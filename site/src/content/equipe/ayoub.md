@@ -1,8 +1,7 @@
 ---
-nom: "Ayoub"
+nom: "Ayoub Ben Hamza"
 role: "Co-fondateur"
 role_en: "Co-founder"
-bio_en: "To complete: his craft and what he brings to clients, in two sentences."
+photo: "../../assets/equipe/ayoub-ben-hamza.jpg"
 ordre: 2
 ---
-À compléter : son métier et ce qu'il apporte aux clients, en deux phrases.
