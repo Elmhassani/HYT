@@ -1,7 +1,12 @@
 ---
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
 import { textes, type Lang } from '../data/site';
 const { lang = 'fr' } = Astro.props as { lang?: Lang };
 const t = textes[lang].studio;
+const equipe = (await getCollection('equipe')).sort((a, b) => a.data.ordre - b.data.ordre);
+const membres = await Promise.all(equipe.map(async (m) => ({ ...m, Bio: (await render(m)).Content })));
+const initiales = (nom: string) => nom.split(/\s+/).map((x) => x[0]).join('').slice(0, 2).toUpperCase();
 ---
 <section class="band light" id="studio" aria-labelledby="t-studio">
   <div class="wrap">
@@ -12,5 +17,25 @@ const t = textes[lang].studio;
         {t.faits.map(([k, v]) => <div><dt class="mono muted">{k}</dt><dd>{v}</dd></div>)}
       </dl>
     </div>
+    {membres.length > 0 && (
+      <ul class="team">
+        {membres.map((m, i) => (
+          <li class="member up">
+            {m.data.photo ? (
+              <div class="vf rv portrait">
+                <Image class="scene" src={m.data.photo} alt={m.data.nom} widths={[400, 700]} sizes="(max-width: 700px) 100vw, 420px" loading="lazy" />
+                <span class="c c1" aria-hidden="true"></span><span class="c c2" aria-hidden="true"></span>
+                <span class="c c3" aria-hidden="true"></span><span class="c c4" aria-hidden="true"></span>
+              </div>
+            ) : (
+              <div class="portrait monogram" aria-hidden="true"><span>{initiales(m.data.nom)}</span></div>
+            )}
+            <p class="mono muted member-code">FR 0{i + 1}P · {(lang === 'en' && m.data.role_en ? m.data.role_en : m.data.role).toUpperCase()}</p>
+            <h3 class="member-nom">{m.data.nom}</h3>
+            <div class="member-bio">{lang === 'en' && m.data.bio_en ? <p>{m.data.bio_en}</p> : <m.Bio />}</div>
+          </li>
+        ))}
+      </ul>
+    )}
   </div>
 </section>

@@ -1543,3 +1543,223 @@ textarea:focus-visible {
 .wa-fab {
   bottom: max(16px, env(safe-area-inset-bottom));
 }
+
+/* ---------- Catalogue des services (FR) ---------- */
+.cat-intro {
+  margin: -24px 0 48px;
+  max-width: 620px;
+  font: 300 22px/1.4 var(--g);
+  color: #3b3a37;
+}
+.cats {
+  border-top: 1px solid var(--ink);
+}
+.cat {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 64px;
+  padding: 40px 0;
+  border-bottom: 1px solid #c9c5bd;
+}
+.cat-head {
+  flex: 1 1 300px;
+  max-width: 420px;
+}
+.cat-head h3 {
+  margin: 0;
+  font: 500 clamp(2rem, 4vw, 3.5rem) / 1 var(--g);
+  letter-spacing: -0.04em;
+}
+.cat-head p {
+  margin: 14px 0 0;
+  font-size: 17px;
+  color: #3b3a37;
+  max-width: 34ch;
+}
+.svc-list {
+  flex: 2 1 460px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.svc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 16px;
+  align-items: center;
+  min-height: 44px;
+  padding: 16px 0;
+  border-bottom: 1px solid #ddd9d1;
+  text-decoration: none;
+  transition: padding 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.25s;
+}
+.svc-list li:first-child .svc {
+  padding-top: 4px;
+}
+.svc-t {
+  font: 500 22px/1.2 var(--g);
+  letter-spacing: -0.02em;
+}
+.svc-r {
+  grid-column: 1;
+  font-size: 15px;
+  color: #5e5c58;
+}
+.svc-a {
+  grid-row: 1 / 3;
+  grid-column: 2;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@media (hover: hover) {
+  .svc:hover {
+    padding-left: 12px;
+    color: var(--acc-ink);
+  }
+  .svc:hover .svc-a {
+    transform: translateX(6px);
+  }
+  .on-dark .svc:hover {
+    color: var(--acc);
+  }
+}
+.on-dark {
+  margin-top: 32px;
+}
+.on-dark .svc {
+  border-color: var(--line);
+}
+.on-dark .svc-r {
+  color: var(--mute);
+}
+
+/* ---------- Équipe ---------- */
+.team {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 40px;
+  max-width: 920px;
+  margin: 72px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.member .portrait {
+  aspect-ratio: 4 / 5;
+  width: 100%;
+}
+.monogram {
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--paper);
+  font: 700 clamp(4rem, 9vw, 7rem) / 1 var(--g);
+  letter-spacing: -0.06em;
+}
+.member-code {
+  margin: 20px 0 0;
+}
+.member-nom {
+  margin: 8px 0 0;
+  font: 700 clamp(1.75rem, 3vw, 2.25rem) / 1 var(--g);
+  letter-spacing: -0.04em;
+}
+.member-bio p {
+  margin: 12px 0 0;
+  font-size: 17px;
+  color: #3b3a37;
+  max-width: 46ch;
+}
+
+/* ---------- Page service ---------- */
+.svc-cat {
+  margin: 40px 0 0;
+}
+.svc-h1 {
+  margin: 16px 0 0;
+  font: 700 clamp(3rem, 9vw, 7.5rem) / 0.9 var(--g);
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+.svc-lede {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px 56px;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: 40px;
+}
+.svc-lede .lead {
+  flex: 1 1 420px;
+  max-width: 58ch;
+  margin: 0;
+}
+.svc-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.svc-body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px 80px;
+}
+.svc-col {
+  flex: 1 1 380px;
+}
+.svc-h2 {
+  margin: 0;
+  font: 700 clamp(1.75rem, 3.2vw, 2.5rem) / 1 var(--g);
+  letter-spacing: -0.04em;
+}
+.svc-gap {
+  margin-top: 40px;
+}
+.ticks {
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ink);
+}
+.ticks li {
+  position: relative;
+  padding: 14px 0 14px 32px;
+  border-bottom: 1px solid #c9c5bd;
+  font-size: 18px;
+}
+.ticks li::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 22px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--acc);
+}
+.svc-delai {
+  margin: 16px 0 0;
+  font: 500 22px/1.3 var(--g);
+}
+.svc-prix {
+  margin: 24px 0 0;
+  font-size: 16px;
+  color: #5e5c58;
+  max-width: 44ch;
+}
+.pack-tip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 48px;
+  align-items: center;
+  justify-content: space-between;
+}
+.pack-tip .svc-h2 {
+  margin-top: 12px;
+}
+.pack-tip-items {
+  margin: 10px 0 0;
+  font-size: 18px;
+}
+.ok-mail {
+  display: inline-block;
+  margin: 8px 0 0 16px;
+}

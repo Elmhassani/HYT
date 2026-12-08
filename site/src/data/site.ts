@@ -3,15 +3,18 @@
 
 export type Lang = 'fr' | 'en';
 
-// ⚠️ À REMPLACER : votre vrai numéro WhatsApp.
+// Coordonnées du studio.
 // `whatsapp` = chiffres seulement, indicatif compris (212…), sans + ni espaces.
-// `whatsappAffiche` = la version lisible, affichée sur le site.
-// Tant que `whatsapp` vaut 212600000000, le build affiche un avertissement.
+// `telephone` = numéro pour les appels, au format international.
+// L'e-mail est provisoire : à remplacer par une adresse au nom du domaine quand il existera.
 export const site = {
   nom: '1.2studio',
   slogan: 'Tswira li katbi3.',
-  whatsapp: '212600000000',
-  whatsappAffiche: '+212 6 00 00 00 00',
+  whatsapp: '212609930763',
+  whatsappAffiche: '06 09 93 07 63',
+  telephone: '+212631324494',
+  telephoneAffiche: '06 31 32 44 94',
+  email: '12studio@gmail.com',
   instagram: '@1.2STUDIO',
   instagramUrl: 'https://www.instagram.com/1.2studio/',
   zones: "TETOUAN · MARTIL · CABO NEGRO · M'DIQ",
@@ -21,6 +24,9 @@ export const WHATSAPP_PLACEHOLDER = site.whatsapp === '212600000000';
 if (WHATSAPP_PLACEHOLDER) {
   console.warn('\n⚠️  [1.2studio] Numéro WhatsApp fictif dans src/data/site.ts : les messages des clients ne vous arriveront pas.\n');
 }
+
+export const tel = `tel:${site.telephone}`;
+export const mail = (sujet?: string) => `mailto:${site.email}${sujet ? `?subject=${encodeURIComponent(sujet)}` : ''}`;
 
 export const wa = (texte?: string) =>
   `https://wa.me/${site.whatsapp}${texte ? `?text=${encodeURIComponent(texte)}` : ''}`;
@@ -98,7 +104,7 @@ export const textes = {
     son: 'Son du déclencheur',
     nav: {
       accueil: '1.2studio, accueil',
-      reserver: 'RÉSERVER',
+      reserver: 'DEVIS GRATUIT',
       ouvrir: 'Ouvrir le menu',
       fermer: 'Fermer le menu',
       autreLangue: 'EN',
@@ -193,8 +199,12 @@ export const textes = {
     contact: {
       label: '(07) CONTACT',
       titre: 'On shoote quand',
-      lead: 'Dites-nous ce que vous voulez montrer. Réponse sous 24 heures.',
+      lead: 'Le devis est gratuit. Dites-nous ce que vous voulez montrer : réponse sous 24 heures.',
       zones: 'ZONES',
+      appel: 'APPEL',
+      email: 'E-MAIL',
+      service: 'SERVICE',
+      serviceVide: 'Je ne sais pas encore',
       nom: 'NOM',
       nomPh: 'Votre nom',
       ets: 'ÉTABLISSEMENT',
@@ -206,9 +216,10 @@ export const textes = {
       packSurMesure: 'Sur mesure',
       msg: 'PROJET',
       msgPh: 'Ex. dix chambres à photographier en mars',
-      envoyer: 'Envoyer sur WhatsApp',
+      envoyer: 'Demander mon devis sur WhatsApp',
       info: "Le message s'ouvre dans WhatsApp, prêt à envoyer. Rien n'est enregistré sur ce site.",
       ouvrir: 'Ouvrir WhatsApp →',
+      ouMail: 'Envoyer plutôt par e-mail →',
     },
     wa: { fab: 'Écrire sur WhatsApp', msg: 'Salam 1.2studio, je voudrais des infos sur un shooting.' },
     footer: {
@@ -248,7 +259,7 @@ export const textes = {
     son: 'Shutter sound',
     nav: {
       accueil: '1.2studio, home',
-      reserver: 'BOOK',
+      reserver: 'FREE QUOTE',
       ouvrir: 'Open menu',
       fermer: 'Close menu',
       autreLangue: 'FR',
@@ -343,8 +354,12 @@ export const textes = {
     contact: {
       label: '(07) CONTACT',
       titre: 'When do we shoot',
-      lead: 'Tell us what you want to show. We reply within 24 hours.',
+      lead: 'Quotes are free. Tell us what you want to show: we reply within 24 hours.',
       zones: 'AREAS',
+      appel: 'CALL',
+      email: 'E-MAIL',
+      service: 'SERVICE',
+      serviceVide: 'Not sure yet',
       nom: 'NAME',
       nomPh: 'Your name',
       ets: 'BUSINESS',
@@ -356,9 +371,10 @@ export const textes = {
       packSurMesure: 'Custom',
       msg: 'PROJECT',
       msgPh: 'E.g. ten rooms to photograph in March',
-      envoyer: 'Send on WhatsApp',
+      envoyer: 'Get my quote on WhatsApp',
       info: 'The message opens in WhatsApp, ready to send. Nothing is stored on this website.',
       ouvrir: 'Open WhatsApp →',
+      ouMail: 'Send by e-mail instead →',
     },
     wa: { fab: 'Message us on WhatsApp', msg: "Hello 1.2studio, I'd like some info about a shoot." },
     footer: {

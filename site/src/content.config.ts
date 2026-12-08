@@ -24,4 +24,20 @@ const travaux = defineCollection({
     }),
 });
 
-export const collections = { travaux };
+// Une personne de l'équipe = un fichier .md dans src/content/equipe/.
+// `photo` (facultatif) : portrait vertical dans src/assets/equipe/. Sans photo, ses initiales s'affichent.
+// Le texte sous les --- est la courte présentation en français ; `bio_en` pour l'anglais.
+const equipe = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/equipe' }),
+  schema: ({ image }) =>
+    z.object({
+      nom: z.string(),
+      role: z.string(),
+      role_en: z.string().optional(),
+      bio_en: z.string().optional(),
+      photo: image().optional(),
+      ordre: z.number(),
+    }),
+});
+
+export const collections = { travaux, equipe };

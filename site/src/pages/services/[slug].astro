@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import WhatsApp from '../../components/WhatsApp.astro';
+import { tousLesServices } from '../../data/services';
+import { packs, site, wa } from '../../data/site';
+
+export function getStaticPaths() {
+  return tousLesServices.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props;
+const pack = s.pack ? packs.find((p) => p.id === s.pack) : undefined;
+const voisins = s.categorie.services.filter((x) => x.slug !== s.slug);
+const devis = (extra = '') => `/?service=${s.slug}${extra}#contact`;
+---
+<Base lang="fr" title={`${s.titre} à Tetouan — ${site.nom}`} description={`${s.resume} ${s.intro}`.slice(0, 158)}>
+  <Nav lang="fr" home={false} />
+  <main id="contenu" tabindex="-1">
+    <section class="band svc-page">
+      <div class="wrap">
+        <a class="mono muted back" href="/#services">← Tous les services</a>
+        <p class="mono muted svc-cat">{s.categorie.titre.toUpperCase()}</p>
+        <h1 class="svc-h1">{s.titre}<span class="acc">.</span></h1>
+        <div class="svc-lede">
+          <p class="lead">{s.intro}</p>
+          <div class="svc-ctas">
+            <a class="btn acc" href={devis()}>Devis gratuit</a>
+            <a class="btn ghost" href={wa(`Salam 1.2studio, je suis intéressé(e) par : ${s.titre}.`)} target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="band light">
+      <div class="wrap svc-body">
+        <div class="svc-col">
+          <h2 class="svc-h2">Ce qui est inclus</h2>
+          <ul class="ticks">{s.inclus.map((x) => <li>{x}</li>)}</ul>
+        </div>
+        <div class="svc-col">
+          <h2 class="svc-h2">Pour qui</h2>
+          <ul class="ticks">{s.pourQui.map((x) => <li>{x}</li>)}</ul>
+          <h2 class="svc-h2 svc-gap">Délai</h2>
+          <p class="svc-delai">{s.delai}</p>
+          <p class="svc-prix">Prix sur devis, selon votre projet. Le devis est gratuit et nous répondons sous 24 heures.</p>
+        </div>
+      </div>
+    </section>
+    {pack && (
+      <section class="band meth">
+        <div class="wrap pack-tip">
+          <div>
+            <p class="mono">PACK CONSEILLÉ</p>
+            <h2 class="svc-h2">{pack.nom.fr} · {pack.prix} {pack.unite.fr}</h2>
+            <p class="pack-tip-items">{pack.items.fr.join(' · ')}</p>
+          </div>
+          <a class="btn dark" href={devis(`&pack=${pack.id}`)}>Choisir ce pack</a>
+        </div>
+      </section>
+    )}
+    {voisins.length > 0 && (
+      <section class="band">
+        <div class="wrap">
+          <h2 class="svc-h2">Dans {s.categorie.titre.toLowerCase()}, aussi</h2>
+          <ul class="svc-list on-dark">
+            {voisins.map((v) => (
+              <li>
+                <a class="svc" href={`/services/${v.slug}/`}>
+                  <span class="svc-t">{v.titre}</span>
+                  <span class="svc-r">{v.resume}</span>
+                  <svg class="svc-a" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+  </main>
+  <Footer lang="fr" home={false} />
+  <WhatsApp lang="fr" />
+</Base>

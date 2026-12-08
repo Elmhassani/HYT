@@ -1,5 +1,6 @@
 ---
-import { site, textes, packs, wa, type Lang } from '../data/site';
+import { site, textes, packs, wa, tel, mail, type Lang } from '../data/site';
+import { categories } from '../data/services';
 const { lang = 'fr' } = Astro.props as { lang?: Lang };
 const t = textes[lang].contact;
 ---
@@ -10,16 +11,24 @@ const t = textes[lang].contact;
       <h2 id="t-contact">{t.titre}<span class="acc">{lang === 'fr' ? ' ?' : '?'}</span></h2>
       <p class="lead">{t.lead}</p>
       <ul class="direct mono">
+        <li><span class="muted">{t.appel}</span><a href={tel}>{site.telephoneAffiche}</a></li>
         <li><span class="muted">WHATSAPP</span><a href={wa()} target="_blank" rel="noopener">{site.whatsappAffiche}</a></li>
+        <li><span class="muted">{t.email}</span><a href={mail()}>{site.email}</a></li>
         <li><span class="muted">INSTAGRAM</span><a href={site.instagramUrl} target="_blank" rel="noopener">{site.instagram}</a></li>
         <li><span class="muted">{t.zones}</span><span>{site.zones}</span></li>
       </ul>
     </div>
-    <form id="form" novalidate data-whatsapp={site.whatsapp}>
+    <form id="form" novalidate data-whatsapp={site.whatsapp} data-email={site.email}>
       <label for="f-nom"><span>{t.nom} <span aria-hidden="true">*</span></span><input id="f-nom" name="nom" type="text" autocomplete="name" placeholder={t.nomPh} required aria-describedby="e-nom" /></label>
       <p class="err" id="e-nom" aria-live="polite"></p>
       <label for="f-ets">{t.ets}<input id="f-ets" name="ets" type="text" autocomplete="organization" placeholder={t.etsPh} /></label>
       <label for="f-type">{t.type}<select id="f-type" name="type">{t.types.map((x) => <option>{x}</option>)}</select></label>
+      {lang === 'fr' && (
+        <label for="f-service">{t.service}<select id="f-service" name="service">
+          <option value="">{t.serviceVide}</option>
+          {categories.map((c) => <optgroup label={c.titre}>{c.services.map((x) => <option value={x.slug}>{x.titre}</option>)}</optgroup>)}
+        </select></label>
+      )}
       <label for="f-pack">{t.pack}<select id="f-pack" name="pack">
         <option value="">{t.packVide}</option>
         {packs.map((p) => <option value={p.id}>{p.nom[lang]} · {p.prix} {p.unite[lang]}</option>)}
@@ -29,7 +38,7 @@ const t = textes[lang].contact;
       <p class="err" id="e-msg" aria-live="polite"></p>
       <button class="btn acc" type="submit">{t.envoyer}</button>
       <p class="mono muted small">{t.info}</p>
-      <div id="ok" role="status"><span id="okTxt"></span> <a id="wa" href={wa()} target="_blank" rel="noopener">{t.ouvrir}</a></div>
+      <div id="ok" role="status"><span id="okTxt"></span> <a id="wa" href={wa()} target="_blank" rel="noopener">{t.ouvrir}</a> <a id="mail" class="ok-mail" href={mail()}>{t.ouMail}</a></div>
     </form>
   </div>
 </section>

@@ -11,7 +11,7 @@ const T = en
       okWin: 'Your message is ready in WhatsApp. Just hit send.',
       okNoWin: 'Your message is ready. Open WhatsApp to send it:',
       hello: (n) => `Hello 1.2studio, I'm ${n}.`,
-      ets: 'Business', type: 'Type', pack: 'Package', projet: 'Project', sep: ': ',
+      ets: 'Business', type: 'Type', service: 'Service', pack: 'Package', projet: 'Project', sep: ': ', sujet: 'Quote request',
     }
   : {
       errNom: 'Indiquez votre nom.',
@@ -19,7 +19,7 @@ const T = en
       okWin: 'Votre message est prêt dans WhatsApp. Il ne reste qu’à l’envoyer.',
       okNoWin: 'Votre message est prêt. Ouvrez WhatsApp pour l’envoyer :',
       hello: (n) => `Salam 1.2studio, je suis ${n}.`,
-      ets: 'Établissement', type: 'Activité', pack: 'Pack', projet: 'Projet', sep: ' : ',
+      ets: 'Établissement', type: 'Activité', service: 'Service', pack: 'Pack', projet: 'Projet', sep: ' : ', sujet: 'Demande de devis',
     };
 
 /* ---------- Flash ---------- */
@@ -99,6 +99,11 @@ nav?.querySelectorAll('.links a').forEach((a) => a.addEventListener('click', () 
 
 /* ---------- « Choisir » un pack : pré-remplit le formulaire ---------- */
 const selPack = document.getElementById('f-pack');
+// Depuis une page service : /?service=…&pack=…#contact
+const q = new URLSearchParams(location.search);
+const selService = document.getElementById('f-service');
+if (selService && q.get('service')) selService.value = q.get('service');
+if (selPack && q.get('pack')) selPack.value = q.get('pack');
 document.querySelectorAll('[data-pack]').forEach((a) =>
   a.addEventListener('click', () => { if (selPack) selPack.value = a.dataset.pack; }),
 );
@@ -134,10 +139,12 @@ if (form) {
     const i = ok.indexOf(false);
     if (i > -1) { form.elements[champs[i][0]].focus(); return; }
     const pack = form.elements.pack;
+    const service = form.elements.service;
     const lignes = [
       T.hello(val('nom')),
       val('ets') && `${T.ets}${T.sep}${val('ets')}`,
       `${T.type}${T.sep}${val('type')}`,
+      service && service.value && `${T.service}${T.sep}${service.options[service.selectedIndex].text}`,
       pack.value && `${T.pack}${T.sep}${pack.options[pack.selectedIndex].text}`,
       `${T.projet}${T.sep}${val('msg')}`,
     ].filter(Boolean);
@@ -146,6 +153,8 @@ if (form) {
     const fenetre = window.open(url, '_blank');
     if (fenetre) fenetre.opener = null;
     document.getElementById('wa').href = url;
+    const lienMail = document.getElementById('mail');
+    if (lienMail) lienMail.href = `mailto:${form.dataset.email}?subject=` + encodeURIComponent(`${T.sujet} — ${val('nom')}`) + '&body=' + encodeURIComponent(lignes.join('\n'));
     document.getElementById('okTxt').textContent = fenetre ? T.okWin : T.okNoWin;
     document.getElementById('ok').classList.add('show');
   });
