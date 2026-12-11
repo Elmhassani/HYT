@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "capcut": {
+      "command": "npx",
+      "args": ["-y", "github:Atx-Guy/capcut-mcp-server#d154070"],
+      "env": {
+        "CAPCUT_API_URL": "http://localhost:9001"
+      }
+    }
+  }
+}
